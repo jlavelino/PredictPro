@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="IS 108 Business Intelligence Predictive Modeling Application - Student Performance Prediction"
+    />
+    <title>PredictPro | IS 108 Business Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#brandGrad)" />
+            <path
+              d="M12 28V17l8-5 8 5v11l-8 5-8-5z"
+              stroke="#fff"
+              stroke-width="2"
+              fill="none"
+            />
+            <circle cx="20" cy="20" r="3" fill="#fff" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop stop-color="#6366f1" />
+                <stop offset="1" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PredictPro</span>
+          <span class="brand-sub">IS 108 Final Project</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview" id="nav-overview">
+          <span class="nav-icon">🏠</span
+          ><span class="nav-label">Overview</span>
+        </button>
+        <button class="nav-item" data-tab="dataset" id="nav-dataset">
+          <span class="nav-icon">📊</span><span class="nav-label">Dataset</span>
+        </button>
+        <button class="nav-item" data-tab="results" id="nav-results">
+          <span class="nav-icon">📈</span><span class="nav-label">Results</span>
+        </button>
+        <button class="nav-item" data-tab="predict" id="nav-predict">
+          <span class="nav-icon">🔮</span><span class="nav-label">Predict</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-bar" id="statusBar">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Loading...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- ==================== OVERVIEW ==================== -->
+      <section class="tab-content active" id="tab-overview">
+        <div class="page-header">
+          <h1>Business Intelligence Predictive Modeling</h1>
+          <p class="subtitle">
+            Student Pass/Fail Prediction using Machine Learning
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="glass-card hero-card">
+            <h2>🎯 Problem Statement</h2>
+            <p>
+              Predicting student pass/fail outcomes helps educators identify
+              at-risk students early and provide timely interventions. This
+              application uses machine learning to classify students as pass or
+              fail based on exam scores and related factors.
+            </p>
+            <div class="tag-row">
+              <span class="tag tag-blue">Classification</span>
+              <span class="tag tag-purple">Education Analytics</span>
+              <span class="tag tag-green">Predictive</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>📋 How It Works</h3>
+            <div class="workflow-steps">
+              <div class="step">
+                <span class="step-num">1</span>Explore Dataset
+              </div>
+              <div class="step">
+                <span class="step-num">2</span>View Model Results
+              </div>
+              <div class="step">
+                <span class="step-num">3</span>Make Predictions
+              </div>
+            </div>
+            <p
+              style="
+                color: var(--text-muted);
+                font-size: 13px;
+                margin-top: 12px;
+              "
+            >
+              Models are pre-trained and ready to use. No setup required!
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <h3>🤖 Algorithms</h3>
+            <div class="algo-list">
+              <div class="algo-item">
+                <div class="algo-badge knn">K</div>
+                <div>
+                  <strong>K-Nearest Neighbor</strong><br /><small
+                    >Instance-based learning</small
+                  >
+                </div>
+              </div>
+              <div class="algo-item">
+                <div class="algo-badge svm">S</div>
+                <div>
+                  <strong>Support Vector Machine</strong><br /><small
+                    >Hyperplane classifier</small
+                  >
+                </div>
+              </div>
+              <div class="algo-item">
+                <div class="algo-badge ann">N</div>
+                <div>
+                  <strong>Artificial Neural Network</strong><br /><small
+                    >Multi-layer perceptron</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>📊 Evaluation Metrics</h3>
+            <ul class="metric-list">
+              <li>✅ Accuracy</li>
+              <li>✅ Precision</li>
+              <li>✅ Recall</li>
+              <li>✅ F1-Score</li>
+              <li>✅ Confusion Matrix</li>
+            </ul>
+          </div>
+
+          <!-- Model Status Card -->
+          <div class="glass-card" id="modelStatusCard">
+            <h3>⚡ Model Status</h3>
+            <div id="modelStatusContent">
+              <p style="color: var(--text-muted)">Checking...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DATASET ==================== -->
+      <section class="tab-content" id="tab-dataset">
+        <div class="page-header">
+          <h1>Dataset Management</h1>
+          <p class="subtitle">Import, explore, and understand your data</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="glass-card upload-card">
+            <h3>📁 Load Dataset</h3>
+            <div class="upload-area" id="uploadArea">
+              <div class="upload-icon">📂</div>
+              <p>Drag &amp; drop a CSV or Excel file here</p>
+              <p class="upload-sub">or click to browse</p>
+              <input
+                type="file"
+                id="fileInput"
+                accept=".csv,.xlsx,.xls"
+                hidden
+              />
+            </div>
+            <div class="upload-divider"><span>OR</span></div>
+            <button class="btn btn-primary btn-block" id="btnLoadDefault">
+              📊 Load Default Exam Scores Dataset
+            </button>
+            <div id="uploadStatus" class="upload-status"></div>
+          </div>
+
+          <div class="glass-card" id="dataInfoCard" style="display: none">
+            <h3>ℹ️ Dataset Information</h3>
+            <div class="info-grid" id="dataInfoGrid"></div>
+          </div>
+        </div>
+
+        <div
+          class="glass-card full-width"
+          id="dataPreviewCard"
+          style="display: none"
+        >
+          <div class="card-header-row">
+            <h3>📋 Data Preview</h3>
+            <div class="pagination" id="pagination"></div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="dataTable">
+              <thead id="dataTableHead"></thead>
+              <tbody id="dataTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Data Preprocessing Section -->
+        <div
+          class="glass-card full-width"
+          id="preprocessingCard"
+          style="display: none"
+        >
+          <h3>⚙️ Data Preprocessing Pipeline</h3>
+          <p style="color: var(--text-muted); margin-bottom: 20px">
+            Steps applied to the dataset before model training
+          </p>
+          <div class="preprocessing-pipeline" id="preprocessingPipeline"></div>
+        </div>
+
+        <div class="cards-grid" id="splitCards" style="display: none">
+          <div class="glass-card" id="trainSplitCard">
+            <h3>📘 Training Set</h3>
+            <div class="split-info" id="trainSplitInfo"></div>
+          </div>
+          <div class="glass-card" id="testSplitCard">
+            <h3>📙 Testing Set</h3>
+            <div class="split-info" id="testSplitInfo"></div>
+          </div>
+        </div>
+
+        <div
+          class="glass-card full-width"
+          id="encodingCard"
+          style="display: none"
+        >
+          <h3>🔤 Categorical Encoding Details</h3>
+          <div class="table-wrapper">
+            <table class="data-table" id="encodingTable">
+              <thead>
+                <tr>
+                  <th>Column</th>
+                  <th>Original Value</th>
+                  <th>Encoded Value</th>
+                </tr>
+              </thead>
+              <tbody id="encodingTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== RESULTS ==================== -->
+      <section class="tab-content" id="tab-results">
+        <div class="page-header">
+          <h1>Model Evaluation &amp; Comparison</h1>
+          <p class="subtitle">
+            Compare performance across all three algorithms
+          </p>
+        </div>
+
+        <div
+          class="glass-card full-width"
+          id="bestModelCard"
+          style="display: none"
+        >
+          <div class="best-model-banner">
+            <span class="trophy">🏆</span>
+            <div>
+              <h2 id="bestModelName">--</h2>
+              <p>
+                Best performing model with F1-Score:
+                <strong id="bestModelF1">--</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="glass-card full-width"
+          id="metricsTableCard"
+          style="display: none"
+        >
+          <h3>📊 Performance Metrics Comparison</h3>
+          <div class="table-wrapper">
+            <table class="metrics-table" id="metricsTable">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th><span class="algo-badge-sm knn">K</span> KNN</th>
+                  <th><span class="algo-badge-sm svm">S</span> SVM</th>
+                  <th><span class="algo-badge-sm ann">N</span> ANN</th>
+                </tr>
+              </thead>
+              <tbody id="metricsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card full-width" id="chartCard" style="display: none">
+          <h3>📈 Metrics Comparison Chart</h3>
+          <div class="chart-container">
+            <canvas id="comparisonChart"></canvas>
+          </div>
+        </div>
+
+        <div
+          class="cards-grid three-col"
+          id="confusionCards"
+          style="display: none"
+        >
+          <div class="glass-card">
+            <h3 class="cm-title">CONFUSION MATRIX</h3>
+            <div class="cm-model-label">
+              <span class="algo-badge-sm knn">K</span> KNN
+            </div>
+            <div class="cm-grid" id="cmKNN"></div>
+            <div class="cm-legend">TN · FP<br />FN · TP</div>
+          </div>
+          <div class="glass-card">
+            <h3 class="cm-title">CONFUSION MATRIX</h3>
+            <div class="cm-model-label">
+              <span class="algo-badge-sm svm">S</span> SVM
+            </div>
+            <div class="cm-grid" id="cmSVM"></div>
+            <div class="cm-legend">TN · FP<br />FN · TP</div>
+          </div>
+          <div class="glass-card">
+            <h3 class="cm-title">CONFUSION MATRIX</h3>
+            <div class="cm-model-label">
+              <span class="algo-badge-sm ann">N</span> ANN
+            </div>
+            <div class="cm-grid" id="cmANN"></div>
+            <div class="cm-legend">TN · FP<br />FN · TP</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PREDICT ==================== -->
+      <section class="tab-content" id="tab-predict">
+        <div class="page-header">
+          <h1>Make a Prediction</h1>
+          <p class="subtitle">
+            Input student data and get performance predictions from all models
+          </p>
+        </div>
+
+        <div class="glass-card full-width">
+          <h3>📝 Student Information</h3>
+          <div class="predict-form" id="predictForm"></div>
+          <div class="action-bar">
+            <button class="btn btn-primary btn-lg" id="btnPredict">
+              🔮 Predict Performance
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="cards-grid three-col"
+          id="predictionResults"
+          style="display: none"
+        >
+          <div class="glass-card prediction-card" id="predKNN">
+            <div class="model-header knn-header">
+              <div class="algo-badge knn">K</div>
+              <h3>KNN</h3>
+            </div>
+            <div class="pred-result" id="predResultKNN">--</div>
+            <div class="pred-confidence" id="predConfKNN"></div>
+          </div>
+          <div class="glass-card prediction-card" id="predSVM">
+            <div class="model-header svm-header">
+              <div class="algo-badge svm">S</div>
+              <h3>SVM</h3>
+            </div>
+            <div class="pred-result" id="predResultSVM">--</div>
+            <div class="pred-confidence" id="predConfSVM"></div>
+          </div>
+          <div class="glass-card prediction-card" id="predANN">
+            <div class="model-header ann-header">
+              <div class="algo-badge ann">N</div>
+              <h3>ANN</h3>
+            </div>
+            <div class="pred-result" id="predResultANN">--</div>
+            <div class="pred-confidence" id="predConfANN"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/dataset.js"></script>
+    <script src="/static/js/results.js"></script>
+    <script src="/static/js/predict.js"></script>
+  </body>
+</html>
